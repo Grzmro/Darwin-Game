@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            minHeight="600.0" minWidth="800.0"
+            fx:controller="agh.ics.oop.presenter.SimulationPresenter">
+    <top>
+        <VBox spacing="10">
+            <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10; -fx-background-color: #f0f0f0;">
+                 <Label fx:id="seasonLabel" text="Season: SUMMER" style="-fx-font-weight: bold;"/>
+                 <Label fx:id="temperatureLabel" text="Temp: 20°C" style="-fx-font-weight: bold;"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER" style="-fx-padding: 5;">
+                 <javafx.scene.control.Button text="&lt; Prev Day" onAction="#onPrevDayClicked"/>
+                 <javafx.scene.control.Button fx:id="pauseButton" text="Pause" onAction="#onPauseClicked"/>
+                 <javafx.scene.control.Button text="Next Day &gt;" onAction="#onNextDayClicked"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER" style="-fx-padding: 0 0 5 0;">
+                <javafx.scene.control.CheckBox fx:id="highlightGenotypeCheckBox" text="Highlight Dominant Genotype" onAction="#onHighlightGenotypeChanged"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <Label fx:id="infoLabel" text="All animals will be living here!" textAlignment="CENTER"/>
+    </center>
+    <right>
+         <javafx.scene.control.ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+             <VBox spacing="5" style="-fx-padding: 10; -fx-background-color: #fafafa; -fx-border-color: #cccccc; -fx-border-width: 0 0 0 1; -fx-min-width: 200;">
+                  <Label text="Statistics" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;"/>
+                  
+                  <Label text="Animals:" />
+                  <Label fx:id="animalCountLabel" text="-" style="-fx-font-weight: bold;"/>
+                  
+                  <Label text="Plants:" />
+                  <Label fx:id="plantCountLabel" text="-" style="-fx-font-weight: bold;"/>
+                  
+                  <Label text="Free Fields:" />
+                  <Label fx:id="freeFieldsLabel" text="-" style="-fx-font-weight: bold;"/>
+                  
+                  <Label text="Avg Energy:" />
+                  <Label fx:id="avgEnergyLabel" text="-" style="-fx-font-weight: bold;"/>
+                  
+                  <Label text="Avg Lifespan:" />
+                  <Label fx:id="avgLifespanLabel" text="-" style="-fx-font-weight: bold;"/>
+                  
+                  <Label text="Avg Children:" />
+                  <Label fx:id="avgChildrenLabel" text="-" style="-fx-font-weight: bold;"/>
+
+                  <Label text="Day:" />
+                  <Label fx:id="dayLabel" text="-" style="-fx-font-weight: bold;"/>
+                  
+                  <javafx.scene.control.Separator />
+                  
+                  <Label text="Tracked Animal" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 0 5 0;"/>
+                  <Label text="Energy:" />
+                  <Label fx:id="trackedEnergyLabel" text="-" />
+                  <Label text="Genome:" />
+                  <Label fx:id="trackedGenomeLabel" text="-" wrapText="true" maxWidth="180" />
+                  <Label text="Active Gene Idx:" />
+                  <Label fx:id="trackedActiveGeneLabel" text="-" />
+                  <Label text="Plants Eaten:" />
+                  <Label fx:id="trackedPlantsLabel" text="-" />
+                  <Label text="Children:" />
+                  <Label fx:id="trackedChildrenLabel" text="-" />
+                  <Label text="Descendants:" />
+                  <Label fx:id="trackedDescendantsLabel" text="-" />
+                  <Label text="Age:" />
+                  <Label fx:id="trackedAgeLabel" text="-" />
+                  <Label text="Death Day:" />
+                  <Label fx:id="trackedDeathLabel" text="-" />
+                  <javafx.scene.control.Button text="Stop Tracking" onAction="#onStopTrackingClicked"/>
+             </VBox>
+         </javafx.scene.control.ScrollPane>
+    </right>
+</BorderPane>
